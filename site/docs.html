@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect to walleterm | Quickstart</title>
+<meta name="description" content="Connect a 1Password Ed25519 key to the walleterm demo and sign your first Stellar testnet transaction.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://walleterm.com/docs">
+<link rel="icon" href="/art/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/atkinson-hyperlegible-next-v7-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-hyperlegible-mono-v8-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Copies of the Google Fonts files for Mono 400 and Next 300 to 500, with the same subsets. License: fonts/OFL.txt. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/atkinson-hyperlegible-mono-v8-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/atkinson-hyperlegible-mono-v8-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* The Next file is variable from 200 to 800. The 300 500 range keeps the weights the page asked Google for. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url(/fonts/atkinson-hyperlegible-next-v7-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url(/fonts/atkinson-hyperlegible-next-v7-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  background: #fbf6e6;
+  color: #0a0a09;
+  font: 400 18px/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+header { margin-bottom: 40px; }
+h1, h2, strong { font-weight: 500; }
+h1 { font-size: clamp(38px, 6vw, 56px); line-height: 1.05; margin: 0 0 16px; }
+h2 { font-size: 26px; line-height: 1.2; margin: 32px 0 12px; }
+p, ol { margin: 0 0 12px; }
+ol { padding-inline-start: 24px; }
+li + li { margin-top: 6px; }
+a { color: #2a4525; text-underline-offset: 3px; }
+code { font: 400 0.88em/1.55 "Atkinson Hyperlegible Mono", ui-monospace, monospace; }
+pre {
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #f4eddc;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+footer { margin-top: 32px; }
+</style>
+</head>
+<body>
+<header><a href="/">walleterm</a></header>
+<main>
+  <h1>Connect to walleterm</h1>
+  <p>Connect a dedicated 1Password key to the walleterm demo and sign a Stellar testnet transaction.</p>
+
+  <h2>1. Set up your Mac</h2>
+  <p>Use an Apple silicon Mac with macOS 13 or later and the 1Password desktop app.</p>
+  <p>Enable the 1Password SSH agent. Generate a dedicated Ed25519 SSH key in 1Password and make it available to the agent.</p>
+  <p>Install walleterm and cloudflared. You can <a href="https://github.com/stellar-experimental/walleterm/blob/main/site/install.sh">read the install script</a> first.</p>
+  <pre><code>curl -fsSL https://walleterm.com/install.sh | sh
+brew install cloudflared</code></pre>
+  <p>The script installs into <code>~/.local/bin</code>. Add that directory to your <code>PATH</code> if needed.</p>
+  <pre><code>walleterm list --human</code></pre>
+  <p>Check that the list shows your key’s public Stellar address. Websites can see key names, so use a generic name.</p>
+  <p>See <a href="/#install">other install options</a> for agent skills and the Homebrew cask.</p>
+
+  <h2>2. Start the bridge and demo</h2>
+  <p>Run this command in one terminal. The bridge uses testnet by default.</p>
+  <pre><code>walleterm tunnel</code></pre>
+  <p>Keep it open. Run this command in a second terminal.</p>
+  <pre><code>walleterm demo</code></pre>
+  <p>Open the URL from the demo terminal, or scan its QR code on your phone.</p>
+
+  <h2>3. Connect your testnet key</h2>
+  <ol>
+    <li>Select <strong>Connect Walleterm</strong> in the demo.</li>
+    <li>Select <strong>Scan tunnel QR code</strong> and scan the QR code from the bridge terminal. Or enter the tunnel URL and eight-digit code, then select <strong>Continue</strong>.</li>
+    <li>Select the dedicated testnet key you listed earlier.</li>
+  </ol>
+  <p>Each code works once and expires after five minutes. If it expires, use the new code from the bridge terminal.</p>
+
+  <h2>4. Sign and submit a testnet transaction</h2>
+  <ol>
+    <li>Select <strong>Write a note</strong>. If the account is new, the demo tries to fund it with test XLM through Friendbot.</li>
+    <li>Review the transaction details, then select <strong>Sign</strong>. Approve the 1Password prompt on your Mac if it appears.</li>
+    <li>Select <strong>Submit to testnet</strong> and wait for ledger confirmation.</li>
+  </ol>
+  <p>To finish, select <strong>Disconnect</strong> in the wallet menu. Press <kbd>Ctrl+C</kbd> in each terminal to stop both services.</p>
+
+  <h2>Before you connect another website</h2>
+  <p>Use a trusted site that integrates Walleterm. A connection lets the site request signatures with the granted key or keys.</p>
+  <p>Walleterm keeps the private key in 1Password. Cloudflare can see request data.</p>
+  <p>Review the artifact before approval. The 1Password prompt shows only the process and key, and cached approval can skip the prompt.</p>
+  <p>On test networks, the website approves its own requests by default. Use <code>walleterm tunnel --approve</code> to require local review.</p>
+  <p>Mainnet and custom networks always require <code>walleterm approve</code>. Signatures on mainnet can move real assets.</p>
+</main>
+<footer>
+  <a href="https://github.com/stellar-experimental/walleterm/blob/main/docs/WEB-BRIDGE.md">Website bridge guide</a> ·
+  <a href="https://github.com/stellar-experimental/walleterm/blob/main/docs/INTERFACE.md">CLI reference</a> ·
+  <a href="https://github.com/stellar-experimental/walleterm/blob/main/SECURITY.md#security-model">Security model</a>
+</footer>
+</body>
+</html>
