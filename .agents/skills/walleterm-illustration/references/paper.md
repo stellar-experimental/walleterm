@@ -1,7 +1,7 @@
 # Paper workflow
 
 The Paper file "walleterm — marketing site" mirrors the site. Its file ID is `01M3M7H27MGXYTYMGYZP9PJJF7`.
-It has two full pages: "Home — desktop" at 1440 pixels and "Home — phone" at 390 pixels.
+It has four full pages. "Home — desktop" and "Docs — desktop" sit at 1440 pixels. "Home — phone" and "Docs — phone" sit at 390 pixels.
 Three breakpoint artboards show only the sections that change at other widths:
 "Breakpoint — 1920 wide", "Breakpoint — 700 tablet", and "Breakpoint — 320 small phone".
 A change to a section on a breakpoint artboard goes to that artboard too.
