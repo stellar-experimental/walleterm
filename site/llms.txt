@@ -1,0 +1,17 @@
+# walleterm
+
+> walleterm is a macOS signing companion for Stellar. AI agents and websites request signatures through 1Password while private Ed25519 keys stay inside 1Password.
+
+## Install
+
+1. Shell installer: `curl -fsSL https://walleterm.com/install.sh | sh`
+2. Agent skills: `npx skills add stellar-experimental/walleterm`
+3. Homebrew cask: `brew install --cask stellar-experimental/walleterm/walleterm`
+
+## Documentation
+
+- [Overview and install](https://walleterm.com/)
+- [Quickstart guide](https://walleterm.com/docs)
+- [Website bridge guide](https://github.com/stellar-experimental/walleterm/blob/main/docs/WEB-BRIDGE.md)
+- [CLI reference](https://github.com/stellar-experimental/walleterm/blob/main/docs/INTERFACE.md)
+- [Security model](https://github.com/stellar-experimental/walleterm/blob/main/SECURITY.md#security-model)
