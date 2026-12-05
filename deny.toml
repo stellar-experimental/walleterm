@@ -4,6 +4,11 @@ targets = ["aarch64-apple-darwin"]
 
 [advisories]
 yanked = "deny"
+ignore = [
+  # AVX-512 backend bug on nightly/x86_64; walleterm targets aarch64-apple-darwin on stable Rust
+  # and ed25519-dalek 2.2.0 constrains curve25519-dalek to ^4 (fix is in 5.0.1).
+  "RUSTSEC-2026-0620",
+]
 
 [licenses]
 allow = ["MIT", "Apache-2.0", "BSD-3-Clause", "Unicode-3.0"]
