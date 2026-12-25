@@ -38,9 +38,11 @@ Ask the user to stand ready for the 1Password prompt before the action starts.
 
 ## Bridge `signMessage`
 
-`wallet.signMessage(text)` sends the text to the tunnel. The connected website approves it by sending it.
+`wallet.signMessage(text)` sends the text to the tunnel.
+On a test network without `--approve`, the bridge signs it without an approval step.
+Otherwise the request waits for `walleterm approve`. See [Approve requests](../SKILL.md#approve-requests).
 Before signing, the tunnel prints the origin, key, byte count, digest, and escaped text on one line.
-That line is the only display of the text. The 1Password prompt shows no text.
+A waiting request also shows the text in `decoded`. The 1Password prompt shows no text.
 The result `signedMessage` is the Base64 raw 64-byte signature. `signerAddress` is the selected G-address.
 SEP-43 specifies hexadecimal. Walleterm returns Base64, as Freighter and Stellar CLI do.
 The SDK verifies the signature with `Keypair.verifyMessage` before it returns it.
